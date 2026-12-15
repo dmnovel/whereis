@@ -1696,7 +1696,7 @@ html[data-theme="dark"] .keyword-chip .keyword-chip-remove:hover,html[data-theme
 /* 독립 버전 확인: 기존 manifest, 저장 키 및 게임/이벤트 데이터 수정 없음 */
 (function(){
   'use strict';
-  var VERSION='20261216-master-history-v30';
+  var VERSION='20261216-pick-cutoff-v32';
   var last=0,checking=false;
   function check(){
     if(checking || Date.now()-last<12000) return;
@@ -2508,6 +2508,56 @@ html[data-theme="dark"] #milgal-dialog a{background:#2c3d32;border-color:#596e5e
       }
     }).observe(history,{childList:true});
   }
+  paint();
+})();
+</script>
+
+<style id="saldeul-discontinued-favorite-style">
+#list .dm-discontinued-mark{display:inline-block;margin-inline-start:.55em;font-size:.88em;color:#ad3434;white-space:nowrap}
+html[data-theme="dark"] #list .dm-discontinued-mark{color:#f4a09b}
+#list .dm-discontinued-unwish{cursor:pointer}
+</style>
+<script id="saldeul-discontinued-favorite-removal">
+(function(){
+  'use strict';
+  const list=document.getElementById('list'), select=document.getElementById('favListSelect');
+  if(!list||!select)return;
+  function paint(){
+    const s=window.__dmState;
+    if(!s?.showFavorites || !s.includeDiscontinued)return;
+    for(const card of list.querySelectorAll('.card.is-discontinued')){
+      const id=card.dataset.workId;
+      const button=card.querySelector('.discontinued-action');
+      if(!id||!button||!s.favorites.has(id))continue;
+      const meta=card.querySelector('.book-meta');
+      if(meta&&!meta.querySelector('.dm-discontinued-mark')){
+        const mark=document.createElement('span');
+        mark.className='dm-discontinued-mark';mark.textContent='판중';meta.append(mark);
+      }
+      button.classList.remove('discontinued-action');
+      button.classList.add('is-on','dm-discontinued-unwish');
+      button.disabled=false;button.textContent='찜 해제';button.title='현재 찜 카테고리에서만 해제';
+      button.addEventListener('click',e=>{
+        e.preventDefault();e.stopPropagation();
+        const s=window.__dmState,active=s?.activeFavoriteListId;
+        if(!s?.showFavorites||!s.favorites.has(id)||!active||select.value!==active)return;
+        if(!s.favoriteLists[active])return;
+        const keep=[...s.eventCartSelection].filter(key=>String(key)!==id);
+        s.favorites.delete(id);
+        select.dispatchEvent(new Event('change',{bubbles:true}));
+        for(const k of keep)s.eventCartSelection.add(k);
+        for(const row of list.querySelectorAll('.card[data-work-id]')){
+          if(!s.eventCartSelection.has(row.dataset.workId))continue;
+          row.classList.add('event-cart-selected');
+          const b=row.querySelector('.event-cart-select-btn');
+          if(b){b.classList.add('is-selected');b.textContent='☑';b.title='선택 해제';b.setAttribute('aria-label','이벤트 장바구니 선택 해제');}
+        }
+        const toast=document.getElementById('favoriteToast');
+        if(toast){toast.textContent='찜에서 뺐습니다';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1200);}
+      });
+    }
+  }
+  new MutationObserver(paint).observe(list,{childList:true});
   paint();
 })();
 </script>
