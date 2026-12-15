@@ -2071,7 +2071,7 @@ const selectedLabel=(a,b)=>a===b?label(a):label(a)+'~'+(a.slice(0,6)===b.slice(0
 const allRange=dates.length?[dates[0],dates[dates.length-1]]:null;
 const allKey=allRange?(allRange[0]===allRange[1]?allRange[0]:allRange.join('-')):null;
 const allRows=allRange?(snapshot.all||snapshot[allKey]):null;
-let range=null, allSelected=false, draft=[], calendarCard=null, monthIndex=0;
+let range=allRows?[...allRange]:null, allSelected=Boolean(allRows), draft=[], calendarCard=null, monthIndex=0;
 function calendarRender(){
   document.querySelectorAll('.tp-card').forEach(card=>{
     const box=card.querySelector('[data-tp-calendar]'), opened=card===calendarCard;
@@ -2146,7 +2146,7 @@ function render(){
   const period=pair[0]===pair[1]?pair[0]:pair.join('-');
   const selectedRows=allSelected?allRows:snapshot[period];
   const pickRows=[...(selectedRows?.[kind]||[])].sort((a,b)=>b[3]-a[3] || pickTitleOrder.compare(a[0],b[0]) || pickTitleOrder.compare(a[1],b[1]));
-  const periodLabel=(allSelected?'전체 · ':'')+selectedLabel(...pair)+(pair[0]<='20261215' && pair[1]>='20261215' && selectedRows?' (중간 집계)':'');
+  const periodLabel=(allSelected?'전체: ':'')+selectedLabel(...pair)+(pair[0]<='20261215' && pair[1]>='20261215' && selectedRows?' (중간 집계)':'');
   calendarRender();
   document.querySelectorAll('[data-tp-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tpTab===kind)));
   document.querySelectorAll('[data-tp-note]').forEach(n=>{n.textContent=(()=>{
