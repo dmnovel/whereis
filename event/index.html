@@ -2174,7 +2174,6 @@ body.favorite-mode #list > .card.event-fav-mismatch{display:none!important}
 </style>
 <style id="mobile-favorite-actions-style">
 #mobileFavoriteActions{display:none}
-@media(max-width:980px){
   body.favorite-mode:not(.cart-mode) .summary{display:none!important}
   body.favorite-mode:not(.cart-mode) #mobileFavoriteActions{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 8px}
   #mobileFavoriteActions .view-mode-row{display:flex!important;flex:0 0 auto;align-items:center;gap:0!important;margin:0!important;padding:0!important;border:0!important}
@@ -2185,10 +2184,18 @@ body.favorite-mode #list > .card.event-fav-mismatch{display:none!important}
   html[data-theme="dark"] body.favorite-mode:not(.cart-mode) #favoriteListBar #masterWishOpen{color:#f7d5da;background:#4a2731}
   html[data-theme="colorblind"] body.favorite-mode:not(.cart-mode) #favoriteListBar #masterWishOpen{color:var(--accent-dark);background:var(--rose)}
   body.favorite-mode #favoriteListBar{flex-wrap:nowrap}
-  body.favorite-mode #favoriteListBar .fav-list-select{flex:0 1 96px;min-width:0!important}
-}
 @media(max-width:360px){body.favorite-mode:not(.cart-mode) #favoriteListBar{margin-top:44px}}
 #eventFavoriteSearch #eventFavoriteSearchReset.secondary{background:#fff;color:#52525b;border:1px solid #d9dce1}
+
+@media(min-width:981px){
+ body.favorite-mode:not(.cart-mode) #favoriteFilterBar{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+  background:var(--panel,#fff);border:1px solid var(--line);border-radius:4px;
+  box-shadow:0 1px 4px rgba(0,0,0,.035);padding:10px;margin:0 0 10px
+ }
+ #favoriteFilterBar label{font-size:11px;margin-bottom:4px}
+ #favoriteFilterBar select{min-height:38px;height:38px;font-size:13px;padding:0 8px}
+}
 </style>
 <style id="event-favorite-heading-polish">
 #masterWishDialog #masterWishTitle{display:flex;flex-direction:column;align-items:center;gap:3px;margin:0;padding:2px 0;color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.2;word-break:keep-all}
@@ -3133,10 +3140,9 @@ html[data-theme="dark"] #masterWishDialog #masterWishChoose{background:transpare
  const summon=document.getElementById('masterWishOpen');
  const summary=document.getElementById('activeSummary');
  if(!toolbar||!favoriteBar||!summon||!summary)return;
- const mobile=matchMedia('(max-width:980px)');
  let viewRow=null, origin=null;
  const update=()=>{
-  const active=mobile.matches&&document.body.classList.contains('favorite-mode')&&!document.body.classList.contains('cart-mode');
+  const active=document.body.classList.contains('favorite-mode')&&!document.body.classList.contains('cart-mode');
   if(active){
    const row=favoriteBar.querySelector('.view-mode-row');
    if(row&&row!==viewRow){origin?.remove();origin=document.createComment('favorite view mode');row.before(origin);viewRow=row}
@@ -3151,7 +3157,49 @@ html[data-theme="dark"] #masterWishDialog #masterWishChoose{background:transpare
  update();
  new MutationObserver(update).observe(favoriteBar,{childList:true});
  new MutationObserver(update).observe(document.body,{attributes:true,attributeFilter:['class']});
- if(mobile.addEventListener)mobile.addEventListener('change',update);else mobile.addListener(update);
 })();
 </script>
+
+<style id="saldeul-favorite-layout">
+@media(min-width:981px){
+ body.favorite-mode:not(.cart-mode):not(.date-list-mode):not(.dm-purchase-tab-mode) section.panel[aria-label="검색 및 필터"]{display:none!important}
+}
+body.favorite-mode:not(.cart-mode) #favoriteListBar{flex-wrap:nowrap}
+body.favorite-mode:not(.cart-mode) #favoriteListBar #favListSelect{
+ box-sizing:border-box;flex:0 1 var(--favorite-folder-width,96px)!important;
+ width:var(--favorite-folder-width,96px)!important;min-width:0!important;max-width:100%;
+ text-overflow:ellipsis;white-space:nowrap;
+}
+body.favorite-mode:not(.cart-mode) #favoriteListBar :is(#favListMenuBtn,#favListCount){flex-shrink:0}
+</style>
+<script id="saldeul-favorite-folder-width">
+(()=>{
+ const select=document.getElementById('favListSelect');
+ if(!select)return;
+ const measure=document.createElement('span');
+ measure.setAttribute('aria-hidden','true');
+ measure.style.cssText='position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;white-space:pre;width:max-content';
+ document.body.append(measure);
+ const update=()=>{
+   if(!document.body.classList.contains('favorite-mode'))return;
+   const name=select.selectedOptions[0]?.textContent||'';
+   if(!name)return;
+   const css=getComputedStyle(select);
+   for(const k of ['fontFamily','fontSize','fontWeight','fontStyle','letterSpacing'])measure.style[k]=css[k];
+   measure.textContent=name;
+   const width=Math.max(96,Math.ceil(measure.getBoundingClientRect().width)+40)+'px';
+   if(select.style.getPropertyValue('--favorite-folder-width')!==width)select.style.setProperty('--favorite-folder-width',width);
+   if(select.title!==name)select.title=name;
+ };
+ let queued=false;
+ const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;update()})};
+ select.addEventListener('change',schedule);
+ new MutationObserver(schedule).observe(select,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['selected']});
+ new MutationObserver(schedule).observe(document.body,{attributes:true,attributeFilter:['class']});
+ window.addEventListener('resize',schedule);
+ document.fonts?.ready.then(schedule);
+ schedule();
+})();
+</script>
+<style id="saldeul-favorite-logo-space">body.favorite-mode:not(.cart-mode):not(.dm-purchase-tab-mode) main#top > header{padding-bottom:12px}</style>
 </body></html>
