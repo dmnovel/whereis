@@ -2227,6 +2227,22 @@ html[data-theme="colorblind"] #masterWishChooseDialog #masterWishFolderChoices l
 html[data-theme="colorblind"] #masterWishChooseDialog #masterWishFolderChoices label.is-picked{background:#d2e8f7}
 html[data-theme="colorblind"] #masterWishChooseDialog #masterWishFolderChoices input[type="checkbox"]{accent-color:#005a8d}
 </style>
+<style id="tori-pick-tap-clean">
+html body button.tp-open[data-tp-open],
+html body .tp-mobile button.tp-open[data-tp-open]:focus-visible:not(.tp-returned),
+html body .tp-card button.tp-help-toggle[data-tp-help]{
+  border:0!important;outline:none!important;box-shadow:none!important;
+  -webkit-tap-highlight-color:transparent;
+}
+html body .tp-card button.tp-help-toggle[data-tp-help]{background:transparent!important}
+html body .tp-card button.tp-help-toggle[data-tp-help] > span{
+  border:1px solid currentColor!important;outline:none!important;box-shadow:none!important;
+}
+html body button.tp-open[data-tp-open]:focus-visible:not(.tp-returned),
+html body .tp-card button.tp-help-toggle[data-tp-help]:focus-visible > span{
+  text-decoration:underline;text-underline-offset:2px;
+}
+</style>
 </head><body><script id="event-tab-restore-prep-script">
 (function(){
   try{
