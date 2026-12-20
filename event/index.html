@@ -2197,19 +2197,19 @@ body.favorite-mode #list > .card.event-fav-mismatch{display:none!important}
 #masterWishTitle .master-wish-name{font-weight:800;font-size:clamp(21px,5vw,25px);letter-spacing:-.045em}
 #masterWishDialog #masterWishChoose{font-size:22px}
 #masterWishDialog [data-wish-heart]{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;min-height:34px;padding:0;border:1px solid #e5e7eb;border-radius:4px;background:#fff;color:#7e5fc6;font-size:18px;line-height:1}
-#masterWishDialog [data-wish-heart="on"]:disabled{background:#f2f0fa;color:#7b68b6}
+#masterWishDialog [data-wish-heart="on"]{background:#f2f0fa;color:#7b68b6}
 html[data-theme="dark"] #masterWishDialog [data-wish-heart]{background:#27272a;border-color:#4a4a52;color:#c4b5fd}
-html[data-theme="dark"] #masterWishDialog [data-wish-heart="on"]:disabled{background:#312e3d}
+html[data-theme="dark"] #masterWishDialog [data-wish-heart="on"]{background:#312e3d}
 html[data-theme="colorblind"] #masterWishDialog [data-wish-heart]{background:#fff;border-color:#0072b2;color:#005a8d}
-html[data-theme="colorblind"] #masterWishDialog [data-wish-heart="on"]:disabled{background:#eaf4fb}
+html[data-theme="colorblind"] #masterWishDialog [data-wish-heart="on"]{background:#eaf4fb}
 </style>
 <style id="master-wish-folder-design">
 #masterWishChooseDialog .master-wish-head{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;gap:5px;align-items:center;padding:2px 0 6px}
 #masterWishChooseDialog #masterWishChooseTitle{grid-column:2;display:flex;justify-content:center;align-items:center;gap:6px;margin:0;text-align:center;color:var(--text);font-size:17px;font-weight:700;line-height:1.3}
 #masterWishChooseTitle .master-wish-title-icon{margin-left:-2px;letter-spacing:normal;font-size:.92em}
 #masterWishChooseDialog #masterWishChooseClose{grid-column:3}
-#masterWishChooseDialog #masterWishSelected{margin:8px 0 3px;color:var(--text);font-size:13px;font-weight:700;overflow-wrap:anywhere}
-#masterWishChooseDialog #masterWishDestination{margin-top:0}
+#masterWishChooseDialog #masterWishDestination{margin-top:6px;color:var(--text);font-weight:750}
+#masterWishDialog #masterWishClose,#masterWishChooseDialog #masterWishChooseClose{display:grid;place-items:center;width:36px;min-width:36px;height:36px;min-height:36px;padding:0;border:0;box-shadow:none;background:transparent;color:var(--muted);font:inherit;font-size:25px;line-height:1;cursor:pointer}
 #masterWishChooseDialog #masterWishFolderChoices{gap:7px}
 #masterWishChooseDialog #masterWishFolderChoices label{gap:10px;padding:6px 10px;background:#edf5ea;color:#305942}
 #masterWishChooseDialog #masterWishFolderChoices label.is-picked{background:#dcebd7;color:#244730;font-weight:750}
@@ -2789,23 +2789,24 @@ render();
 #masterWishDialog .master-wish-head{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;align-items:center;gap:6px;padding:5px 0;border-radius:8px}
 #masterWishDialog #masterWishTitle{grid-column:2;justify-self:stretch;margin:0;text-align:center;color:var(--text);font-size:clamp(17px,4.7vw,21px);font-weight:850;line-height:1.28}
 #masterWishDialog #masterWishClose{grid-column:3;width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important}
-#masterWishDialog .master-wish-meta{display:grid;grid-template-columns:minmax(0,1fr) 36px;align-items:center;gap:9px;margin:8px 0 10px}
+#masterWishDialog .master-wish-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;margin:8px 0 10px}
 #masterWishDialog #masterWishSummary{margin:0;font-size:13px;font-weight:650;color:var(--muted)}
-#masterWishDialog #masterWishChoose{width:36px;min-width:36px;height:36px;min-height:36px;display:grid;place-items:center;padding:0;border:1px solid #dadbe1;border-radius:6px;background:#f4f4f6;box-shadow:none;font-size:18px;line-height:1}
+#masterWishDialog #masterWishChoose{width:auto;min-width:44px;height:auto;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 4px;border:0;background:transparent;color:var(--text);box-shadow:none;font-size:13px;font-weight:700;line-height:1;white-space:nowrap}
+#masterWishDialog #masterWishChoose span{font-size:18px}
 #masterWishDialog .master-wish-row{padding:11px 0;gap:10px}
 #masterWishDialog .master-wish-info .master-wish-offer{display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;margin-top:4px}
 #masterWishDialog .master-wish-rate{color:var(--muted);font-weight:750;white-space:nowrap}
 #masterWishDialog .master-wish-price{color:var(--text);font-weight:750;white-space:nowrap}
-html[data-theme="dark"] #masterWishDialog #masterWishChoose{background:#303035;border-color:#4a4a52}
+html[data-theme="dark"] #masterWishDialog #masterWishChoose{background:transparent}
 </style>
 <dialog id="masterWishDialog" aria-labelledby="masterWishTitle">
   <div class="master-wish-head">
     <h2 id="masterWishTitle"><span class="master-wish-kicker">마스터</span> <span class="master-wish-name">찜 소환</span></h2>
-    <button type="button" id="masterWishClose" class="recent-viewed-close" aria-label="닫기">×</button>
+    <button type="button" id="masterWishClose" aria-label="닫기">×</button>
   </div>
   <div class="master-wish-meta">
     <p id="masterWishSummary">출현 개수 0개</p>
-    <button type="button" id="masterWishChoose" aria-label="폴더에서 가져오기" title="폴더에서 가져오기" aria-haspopup="dialog" aria-controls="masterWishChooseDialog"><span aria-hidden="true">🗂️</span></button>
+    <button type="button" id="masterWishChoose" aria-label="폴더 불러오기" title="폴더 불러오기" aria-haspopup="dialog" aria-controls="masterWishChooseDialog"><span aria-hidden="true">🗂️</span>불러오기</button>
   </div>
   <div id="masterWishImportNotice" role="status"></div>
   <div id="masterWishRows" class="master-wish-rows"></div>
@@ -2815,9 +2816,8 @@ html[data-theme="dark"] #masterWishDialog #masterWishChoose{background:#303035;b
 <dialog id="masterWishChooseDialog" aria-labelledby="masterWishChooseTitle">
   <div class="master-wish-head">
     <h2 id="masterWishChooseTitle"><span>폴더째 소환</span><span class="master-wish-title-icon" aria-hidden="true">🗂️</span></h2>
-    <button type="button" id="masterWishChooseClose" class="recent-viewed-close" aria-label="폴더 선택 닫기">×</button>
+    <button type="button" id="masterWishChooseClose" aria-label="폴더 선택 닫기">×</button>
   </div>
-  <p id="masterWishSelected" aria-live="polite">소환할 폴더: 선택 안 함</p>
   <p id="masterWishDestination"></p>
   <div id="masterWishFolderChoices" role="group" aria-labelledby="masterWishChooseTitle"></div>
   <div class="master-wish-confirm">
@@ -2904,9 +2904,7 @@ html[data-theme="dark"] #masterWishDialog #masterWishChoose{background:#303035;b
     let plan;
     try{plan=eventPlan(getMatches(selected))}catch{}
     imp.disabled=!plan?.ids.length;
-    const labels=folderData().filter(f=>selected.has(f.id)).map(f=>f.name);
-    $('masterWishSelected').textContent='소환할 폴더: '+(labels.join(' · ')||'선택 안 함');
-    destination.textContent=plan?.name?'넣을 이벤트 폴더: '+plan.name:'넣을 곳: 이벤트 찜';
+    destination.textContent='넣을 폴더: '+(plan?.name||'이벤트 찜');
     imp.textContent=plan?.ids.length?plan.ids.length.toLocaleString('ko-KR')+'개 가져오기':'가져오기';
     chooseNote.textContent=!selected.size?'폴더를 선택해 주세요.':!plan?'이벤트 찜 목록을 읽지 못했어요.':
       !plan.ids.length?'불러올 새 작품이 없어요.':'이번 행사에 나온 새 찜만 가져와요.';
@@ -2922,10 +2920,16 @@ html[data-theme="dark"] #masterWishDialog #masterWishChoose{background:#303035;b
     impNote.textContent=plan.name+'에 '+plan.ids.length.toLocaleString('ko-KR')+'개 추가했어요.';
     chooseDialog.close();
   }
-  function commitFavorites(plan){
-    const next=[...plan.activeBase,...plan.ids];
+  function commitFavorites(plan, removal){
+    const keep=key=>!alreadySaved(removal,new Set([String(key)]));
+    const lists={...plan.saved.lists};
+    const next=removal?plan.activeBase.filter(keep):[...plan.activeBase,...plan.ids];
+    if(removal)for(const id of Object.keys(lists)){
+      if(id!==plan.active&&Array.isArray(lists[id]))lists[id]=lists[id].filter(keep);
+    }
+    lists[plan.active]=next;
     const writes=[
-      [EVENT_FOLDERS,plan.folderRaw,JSON.stringify({...plan.saved,lists:{...plan.saved.lists,[plan.active]:next}})],
+      [EVENT_FOLDERS,plan.folderRaw,JSON.stringify({...plan.saved,lists})],
       [EVENT_FAV,plan.flatRaw,JSON.stringify(next)]
     ];
     const done=[];
@@ -2947,8 +2951,10 @@ html[data-theme="dark"] #masterWishDialog #masterWishChoose{background:#303035;b
       const item=matches[Number(button.dataset.wishRow)];
       const owned=purchased(item,plan?.works??storage(PURCHASE)?.works);
       const saved=Boolean(plan&&alreadySaved(item,plan.keys));
-      const label=owned?'구매 기록 있음':saved?'찜했어요':'찜 추가';
-      button.disabled=!plan||!work(item)||Boolean(owned||saved);
+      const label=owned?'구매 기록 있음':saved?'찜 해제':'찜 추가';
+      button.disabled=!plan||!work(item)||Boolean(owned);
+      if(owned)button.removeAttribute('aria-pressed');
+      else button.setAttribute('aria-pressed',String(saved));
       if(owned){delete button.dataset.wishHeart;button.textContent=label;}else{button.dataset.wishHeart=saved?'on':'off';button.textContent=saved?'♥':'♡';}
       button.setAttribute('aria-label',item.title+' '+label);
     }
@@ -3026,9 +3032,11 @@ html[data-theme="dark"] #masterWishDialog #masterWishChoose{background:#303035;b
     let plan;
     try{plan=eventPlan([item])}catch{}
     if(!plan){note.textContent='이벤트 찜 목록을 읽지 못했어요.';return}
-    if(!plan.ids.length){refreshButtons();return}
-    if(!commitFavorites(plan)){note.textContent='이벤트 찜을 저장하지 못했어요.';return}
-    note.textContent=plan.name+'에 '+item.title+'을(를) 찜했어요.';
+    if(purchased(item,plan.works)){refreshButtons();return}
+    const removing=alreadySaved(item,plan.keys);
+    if(!removing&&!plan.ids.length){refreshButtons();return}
+    if(!commitFavorites(plan,removing?item:undefined)){note.textContent='이벤트 찜을 저장하지 못했어요.';return}
+    note.textContent=removing?item.title+'의 이벤트 찜을 해제했어요.':plan.name+'에 '+item.title+'을(를) 찜했어요.';
     refreshButtons();
   });
   window.addEventListener('storage',e=>{
